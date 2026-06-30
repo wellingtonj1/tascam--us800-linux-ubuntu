@@ -1,0 +1,13 @@
+[Unit]
+Description=Tascam US-800 ALSA loopback bridge
+After=pipewire.service sound.target
+Requires=pipewire.service
+
+[Service]
+ExecStartPre=/bin/sleep 5
+ExecStart=/usr/bin/alsaloop -C hw:Loopback,1 -P hw:US800 -c 6 -r 48000 -f S32_LE -t 50000 --sync=none
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
